@@ -1,0 +1,407 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #0a0a1a 0%, #000000 100%);
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+    color: #fff;
+}
+
+.starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--duration) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: var(--opacity); transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 1s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 0.3em;
+    background: linear-gradient(135deg, #00d4ff 0%, #7b2fff 50%, #ff2dcd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
+    }
+    to {
+        filter: drop-shadow(0 0 40px rgba(123, 47, 255, 0.8));
+    }
+}
+
+.subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.2em;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+.stargate-container {
+    position: relative;
+    width: min(80vw, 600px);
+    height: min(80vw, 600px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#meshCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stargate-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    animation: rotate 20s linear infinite;
+}
+
+.outer-ring {
+    width: 100%;
+    height: 100%;
+    border-image: linear-gradient(45deg, #00d4ff, #7b2fff, #ff2dcd, #00d4ff) 1;
+    border-width: 2px;
+    border-style: solid;
+    opacity: 0.3;
+    animation-duration: 30s;
+}
+
+.middle-ring {
+    width: 85%;
+    height: 85%;
+    border-image: linear-gradient(-45deg, #ff2dcd, #7b2fff, #00d4ff, #ff2dcd) 1;
+    border-width: 1px;
+    border-style: dashed;
+    opacity: 0.2;
+    animation-duration: 25s;
+    animation-direction: reverse;
+}
+
+.inner-ring {
+    width: 70%;
+    height: 70%;
+    border-image: linear-gradient(90deg, #00d4ff, #7b2fff) 1;
+    border-width: 1px;
+    border-style: dotted;
+    opacity: 0.15;
+    animation-duration: 20s;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.stargate-core {
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+#nodes-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.node {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #1a1a2e, #0a0a15);
+    border: 2px solid rgba(0, 212, 255, 0.5);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    box-shadow: 
+        0 0 20px rgba(0, 212, 255, 0.3),
+        inset 0 0 20px rgba(0, 212, 255, 0.1);
+    animation: float 6s ease-in-out infinite;
+}
+
+.node:nth-child(odd) {
+    animation-delay: -3s;
+}
+
+.node:nth-child(3n) {
+    animation-delay: -1.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(-50%, -50%) translateY(0px);
+    }
+    50% {
+        transform: translate(-50%, -50%) translateY(-10px);
+    }
+}
+
+.node::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+    animation: nodePulse 2s ease-in-out infinite;
+}
+
+@keyframes nodePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.node:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    border-color: #00d4ff;
+    box-shadow: 
+        0 0 40px rgba(0, 212, 255, 0.6),
+        0 0 80px rgba(123, 47, 255, 0.4),
+        inset 0 0 30px rgba(0, 212, 255, 0.3);
+    animation: none;
+}
+
+.node-icon {
+    font-size: 24px;
+    z-index: 1;
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+.node[data-color="cyan"] {
+    border-color: rgba(0, 212, 255, 0.5);
+}
+.node[data-color="cyan"]:hover {
+    border-color: #00d4ff;
+}
+.node[data-color="cyan"] .node-icon {
+    color: #00d4ff;
+}
+
+.node[data-color="purple"] {
+    border-color: rgba(123, 47, 255, 0.5);
+}
+.node[data-color="purple"]:hover {
+    border-color: #7b2fff;
+}
+.node[data-color="purple"] .node-icon {
+    color: #7b2fff;
+}
+
+.node[data-color="pink"] {
+    border-color: rgba(255, 45, 205, 0.5);
+}
+.node[data-color="pink"]:hover {
+    border-color: #ff2dcd;
+}
+.node[data-color="pink"] .node-icon {
+    color: #ff2dcd;
+}
+
+.node[data-color="green"] {
+    border-color: rgba(0, 255, 136, 0.5);
+}
+.node[data-color="green"]:hover {
+    border-color: #00ff88;
+}
+.node[data-color="green"] .node-icon {
+    color: #00ff88;
+}
+
+.node[data-color="orange"] {
+    border-color: rgba(255, 136, 0, 0.5);
+}
+.node[data-color="orange"]:hover {
+    border-color: #ff8800;
+}
+.node[data-color="orange"] .node-icon {
+    color: #ff8800;
+}
+
+.node[data-color="yellow"] {
+    border-color: rgba(255, 221, 0, 0.5);
+}
+.node[data-color="yellow"]:hover {
+    border-color: #ffdd00;
+}
+.node[data-color="yellow"] .node-icon {
+    color: #ffdd00;
+}
+
+/* Tooltip */
+.tooltip {
+    position: fixed;
+    background: rgba(10, 10, 26, 0.95);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(0, 212, 255, 0.2);
+    max-width: 280px;
+}
+
+.tooltip.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tooltip-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #00d4ff;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+}
+
+.tooltip-description {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.tooltip-hint {
+    font-size: 0.75rem;
+    color: rgba(0, 212, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tooltip-hint::before {
+    content: '→';
+    animation: arrowBounce 1s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stargate-container {
+        width: 90vw;
+        height: 90vw;
+    }
+    
+    .node {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .node-icon {
+        font-size: 20px;
+    }
+    
+    .header {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .node {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .node-icon {
+        font-size: 16px;
+    }
+}
